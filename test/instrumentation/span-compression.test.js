@@ -280,7 +280,9 @@ tape.test('integration/end-to-end span compression tests', function (suite) {
         s2.setOutcome('success');
         s2.end();
 
-        const s3 = agent.startSpan('SET', 'db', 'redis', 'query', { exitSpan: true });
+        const s3 = agent.startSpan('SET', 'db', 'redis', 'query', {
+          exitSpan: true,
+        });
 
         setImmediate(() => {
           t0.end();
