@@ -239,6 +239,62 @@ tape.test('integration/end-to-end span compression tests', function (suite) {
     },
   );
 
+  // The scenario:
+  //    trans t0
+  //      span s1: compressible, buffered on t0
+  //      span s2: compressed into s1
+  //      span s3: different kind, so not compressible
+  // Timing: s1 ends, s2 ends, t0 ends. Then s3 ends.
+  // There was a bug where the compressed s1 span would be send twice:
+  // (a) when t0 (its parent) ended, (b) AND when s3 ended.
+  suite.test(
+    'ensure a compressed span is not sent twice if its parent is a transaction that ends before a sibling span',
+    function (t) {
+      resetAgent(function (data) {
+        t.equals(data.length, 3, '3 events sent');
+        t.equals(data.transactions.length, 1);
+        t.equals(data.transactions[0].span_count.started, 3);
+        t.equals(data.spans.length, 2);
+        t.equals(data.spans[0].name, 'SELECT');
+        t.equals(data.spans[0].composite.count, 2);
+        t.deepEqual(data.spans[0].context.db, { statement: 'SELECT 1' });
+        t.equals(data.spans[1].name, 'SET');
+        t.equals(data.spans[1].subtype, 'redis');
+        t.equals(data.spans[1].composite, undefined);
+        t.end();
+      });
+
+      const t0 = agent.startTransaction('t0');
+      setImmediate(() => {
+        const s1 = agent.startSpan('SELECT', 'db', 'postgresql', 'query', {
+          exitSpan: true,
+        });
+        s1.setDbContext({ statement: 'SELECT 1' });
+        s1.setOutcome('success');
+        s1.end();
+
+        const s2 = agent.startSpan('SELECT', 'db', 'postgresql', 'query', {
+          exitSpan: true,
+        });
+        s2.setDbContext({ statement: 'SELECT 1' });
+        s2.setOutcome('success');
+        s2.end();
+
+        const s3 = agent.startSpan('SET', 'db', 'redis', 'query', {
+          exitSpan: true,
+        });
+
+        setImmediate(() => {
+          t0.end();
+
+          setImmediate(() => {
+            s3.end();
+          });
+        });
+      });
+    },
+  );
+
   suite.end();
 });
 

@@ -21,9 +21,9 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Run microbenchmark
-        uses: elastic/oblt-actions/buildkite/run@v1.42.1
+        uses: elastic/oblt-actions/buildkite/run@v1.44.0
         with:
-          pipeline: "apm-agent-microbenchmark"
+          pipeline: 'apm-agent-microbenchmark'
           token: ${{ secrets.BUILDKITE_TOKEN }}
           wait-for: false
           env-vars: |
