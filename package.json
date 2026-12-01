@@ -12,7 +12,7 @@
   "scripts": {
     "docs:open": "PREVIEW=1 npm run docs:build",
     "docs:build": "./docs/scripts/build_docs.sh apm-agent-nodejs ./docs ./build",
-    "lint": "npm run lint:oxlint && npm run lint:style && npm run lint:license-files && npm run lint:yaml-files && npm run lint:tav",
+    "lint": "npm run lint:oxlint && npm run lint:oxfmt && npm run lint:license-files && npm run lint:yaml-files && npm run lint:tav",
     "lint:fix": "npm run lint:oxlint:fix && npm run lint:oxfmt:fix",
     "lint:oxlint": "oxlint",
     "lint:oxlint:fix": "oxlint --fix",
