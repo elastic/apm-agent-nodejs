@@ -38,6 +38,10 @@ To check for security updates, go to [Security announcements for the Elastic sta
 * Fix a bug in [span compression](/reference/configuration.md#span-compression-enabled) where a compressed span would be sent *twice*. The bug happened when the compressed span's parent was (a) a transaction, (b) that ended while a sibling span of the compressed-span was still active. [#5320](https://github.com/elastic/apm-agent-nodejs/pull/5320)
 
 
+### Fixes [next-fixes]
+
+* Stop reporting the span `sync` field on Node.js v24 and later, where it cannot be determined reliably without additional overhead.
+
 ## 4.18.0 [4-18-0]
 **Release date:** July 9, 2026
 
