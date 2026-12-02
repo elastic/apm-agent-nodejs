@@ -360,14 +360,8 @@ isSecure.forEach((secure) => {
     resetAgent(5, (data) => {
       t.strictEqual(data.transactions.length, 3);
       t.strictEqual(data.spans.length, 2);
-      const transactions = data.transactions.sort((a, b) => {
-        return a.timestamp < b.timestamp ? -1 : 1;
-      });
-      const spans = data.spans.sort((a, b) => {
-        return a.timestamp < b.timestamp ? -1 : 1;
-      });
 
-      const transManual = transactions[0];
+      const transManual = data.transactions[2];
       t.equal(transManual.name, 'manual', 'transManual.name');
 
       const expectedSpanContextFromPath = (urlPath) => {
@@ -385,7 +379,7 @@ isSecure.forEach((secure) => {
           },
         };
       };
-      let span = spans[0];
+      let span = data.spans[1];
       t.strictEqual(
         span.name,
         `GET http${secure ? 's' : ''}://localhost:${port}`,
@@ -402,12 +396,12 @@ isSecure.forEach((secure) => {
         'span.context',
       );
 
-      const transRoot = transactions[1];
+      const transRoot = data.transactions[1];
       t.equal(transRoot.trace_id, transManual.trace_id, 'transRoot.trace_id');
       t.equal(transRoot.parent_id, span.id, 'transRoot.parent_id');
       assertPath(t, transRoot, secure, port, '/', '2.0');
 
-      span = spans[1];
+      span = data.spans[0];
       t.strictEqual(
         span.name,
         `GET http${secure ? 's' : ''}://localhost:${port}`,
@@ -424,7 +418,7 @@ isSecure.forEach((secure) => {
         'span.context',
       );
 
-      const transSub = transactions[2];
+      const transSub = data.transactions[0];
       t.equal(transSub.trace_id, transRoot.trace_id, 'transSub.trace_id');
       t.equal(transSub.parent_id, span.id, 'transSub.parent_id');
       assertPath(t, transSub, secure, port, '/sub', '2.0');

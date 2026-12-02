@@ -27,17 +27,25 @@ To check for security updates, go to [Security announcements for the Elastic sta
 % ### Fixes [next-fixes]
 
 ## Next [next]
+**Release date:** Month day, year
 
 ### Features and enhancements [next-features-enhancements]
 
-* Support instrumenting `@apollo/server` v5.
-* Support instrumenting `mongodb` v7 (requires Node.js v20.19.0 or later).
-
 ### Fixes [next-fixes]
 
-* Fix a bug in [span compression](/reference/configuration.md#span-compression-enabled) where a compressed span would be sent *twice*. The bug happened when the compressed span's parent was (a) a transaction, (b) that ended while a sibling span of the compressed-span was still active. [#5320](https://github.com/elastic/apm-agent-nodejs/pull/5320)
+* Stop reporting the span `sync` field on Node.js v24 and later, where it cannot be determined reliably without additional overhead. [#5148](https://github.com/elastic/apm-agent-nodejs/issues/5148)
 * End outgoing HTTP request spans and capture errors when a request fails before receiving a response. [#2856](https://github.com/elastic/apm-agent-nodejs/issues/2856)
 
+## 4.19.0 [4-19-0]
+
+### Features and enhancements [4-19-0-features-enhancements]
+
+* Support instrumenting `@apollo/server` v5. [#5299](https://github.com/elastic/apm-agent-nodejs/pull/5299)
+* Support instrumenting `mongodb` v7 (requires Node.js v20.19.0 or later). [#5256](https://github.com/elastic/apm-agent-nodejs/pull/5256)
+
+### Fixes [4-19-0-fixes]
+
+* Fix a bug in [span compression](/reference/configuration.md#span-compression-enabled) where a compressed span would be sent *twice*. The bug happened when the compressed span's parent was (a) a transaction, (b) that ended while a sibling span of the compressed-span was still active. [#5320](https://github.com/elastic/apm-agent-nodejs/pull/5320)
 
 ## 4.18.0 [4-18-0]
 **Release date:** July 9, 2026
