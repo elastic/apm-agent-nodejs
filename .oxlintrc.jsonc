@@ -2,8 +2,8 @@
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["unicorn", "node", "promise", "import"],
   "jsPlugins": [
-    // Note: *style* (e.g. as with `prettier`) is handled separately with 'oxfmt'.
-    "eslint-plugin-license-header",
+    "eslint-plugin-yet-another-license-header",
+    // Note: Not using "prettier" plugin. See 'oxfmt' for style.
   ],
   "categories": {
     "correctness": "off",
@@ -109,7 +109,10 @@
     "no-with": "error",
     "use-isnan": "error",
     "valid-typeof": ["error"],
-    "license-header/header": ["error", "./scripts/license-header.js"],
+    "yet-another-license-header/header": [
+      "error",
+      { "headerFile": "./scripts/license-header.js" },
+    ],
     "promise/param-names": ["error"],
     "import/first": "error",
     "import/no-absolute-path": [
