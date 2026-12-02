@@ -220,6 +220,7 @@ declare namespace apm {
     apiKey?: string;
     apiRequestSize?: string; // Also support `number`, but as we're removing this functionality soon, there's no need to advertise it
     apiRequestTime?: string; // Also support `number`, but as we're removing this functionality soon, there's no need to advertise it
+    apmClientHeaders?: Record<string, string>;
     breakdownMetrics?: boolean;
     captureBody?: CaptureBody;
     captureErrorLogStackTraces?: CaptureErrorLogStackTraces;

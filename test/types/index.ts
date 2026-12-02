@@ -25,6 +25,7 @@ const agentOpts: AgentConfigOptions = {
   captureExceptions: false,
   metricsInterval: '0s',
   centralConfig: false,
+  apmClientHeaders: { foo: 'bar' },
 };
 apm.start(agentOpts);
 
