@@ -34,6 +34,7 @@ To check for security updates, go to [Security announcements for the Elastic sta
 ### Fixes [next-fixes]
 
 * Stop reporting the span `sync` field on Node.js v24 and later, where it cannot be determined reliably without additional overhead. [#5148](https://github.com/elastic/apm-agent-nodejs/issues/5148)
+* End outgoing HTTP request spans and capture errors when a request fails before receiving a response. [#2856](https://github.com/elastic/apm-agent-nodejs/issues/2856)
 
 ## 4.19.0 [4-19-0]
 
