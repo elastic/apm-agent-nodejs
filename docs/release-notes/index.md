@@ -33,6 +33,7 @@ To check for security updates, go to [Security announcements for the Elastic sta
 
 ### Fixes [next-fixes]
 
+* Capture an APM error and set the span outcome to `failure` when a `memcached` command fails. [#2474](https://github.com/elastic/apm-agent-nodejs/issues/2474)
 * Stop reporting the span `sync` field on Node.js v24 and later, where it cannot be determined reliably without additional overhead. [#5148](https://github.com/elastic/apm-agent-nodejs/issues/5148)
 
 ## 4.19.0 [4-19-0]
