@@ -31,6 +31,25 @@ To check for security updates, go to [Security announcements for the Elastic sta
 
 ### Features and enhancements [next-features-enhancements]
 
+### Features and enhancements [next-features-enhancements]
+
+* Add support for `nodejs24.x` and `nodejs26.x` AWS Lambda runtimes.
+  * **Note:** It is the common case with modern Lambda development that Lambda handler modules
+    (e.g. "index.mjs") are ECMAScript Modules (ESM). To support wrapping ESM Lambda handler modules
+    one must add `--experimental-loader=elastic-apm-node/loader.mjs` to the `NODE_OPTIONS`
+    environment variable. For example, the environment variables for instrumenting a
+    typical AWS Lambda function are now:
+
+    ```
+    NODE_OPTIONS = --experimental-loader=elastic-apm-node/loader.mjs -r elastic-apm-node/start
+    ELASTIC_APM_LAMBDA_APM_SERVER = <YOUR-APM-SERVER-URL>
+    ELASTIC_APM_SECRET_TOKEN      = <YOUR-APM-SECRET-TOKEN>
+    ELASTIC_APM_SEND_STRATEGY     = background
+    ```
+
+    See [Monitoring AWS Lambda Node.js Functions](/reference/lambda.md] and
+    [ECMAScript module support](/reference/esm.md) for more details.
+
 ### Fixes [next-fixes]
 
 * Stop reporting the span `sync` field on Node.js v24 and later, where it cannot be determined reliably without additional overhead. [#5148](https://github.com/elastic/apm-agent-nodejs/issues/5148)

@@ -156,7 +156,7 @@ To configure APM through the AWS Management Console:
 4. Add the following required variables:
 
 ```bash
-NODE_OPTIONS                  = -r elastic-apm-node/start <1>
+NODE_OPTIONS                  = --experimental-loader=elastic-apm-node/loader.mjs -r elastic-apm-node/start <1>
 ELASTIC_APM_LAMBDA_APM_SERVER = <YOUR-APM-SERVER-URL>     <2>
 ELASTIC_APM_SECRET_TOKEN      = <YOUR-APM-SECRET-TOKEN>   <3>
 ELASTIC_APM_SEND_STRATEGY     = background                <4>
@@ -175,7 +175,7 @@ To configure APM through the AWS command line interface execute the following co
 
 ```bash
 aws lambda update-function-configuration --function-name yourLambdaFunctionName \
-    --environment "Variables={NODE_OPTIONS=-r elastic-apm-node/start,ELASTIC_APM_LAMBDA_APM_SERVER=<YOUR-APM-SERVER-URL>,ELASTIC_APM_SECRET_TOKEN=<YOUR-APM-SECRET-TOKEN>,ELASTIC_APM_SEND_STRATEGY=background}" <1>
+    --environment "Variables={NODE_OPTIONS=--experimental-loader=elastic-apm-node/loader.mjs -r elastic-apm-node/start,ELASTIC_APM_LAMBDA_APM_SERVER=<YOUR-APM-SERVER-URL>,ELASTIC_APM_SECRET_TOKEN=<YOUR-APM-SECRET-TOKEN>,ELASTIC_APM_SEND_STRATEGY=background}" <1>
 ```
 
 1. The [ELASTIC_APM_SEND_STRATEGY](apm-aws-lambda://reference/aws-lambda-config-options.md#_elastic_apm_send_strategy) defines when APM data is sent to your Elastic APM backend. To reduce the execution time of your lambda functions, we recommend to use the background strategy in production environments with steady load scenarios.
@@ -194,7 +194,7 @@ Resources:
       ...
       Environment:
           Variables:
-            NODE_OPTIONS: -r elastic-apm-node/start
+            NODE_OPTIONS: --experimental-loader=elastic-apm-node/loader.mjs -r elastic-apm-node/start
             ELASTIC_APM_LAMBDA_APM_SERVER: <YOUR-APM-SERVER-URL>
             ELASTIC_APM_SECRET_TOKEN: <YOUR-APM-SECRET-TOKEN>
             ELASTIC_APM_SEND_STRATEGY: background <1>
@@ -214,7 +214,7 @@ functions:
   yourLambdaFunction:
     ...
     environment:
-      NODE_OPTIONS: -r elastic-apm-node/start
+      NODE_OPTIONS: --experimental-loader=elastic-apm-node/loader.mjs -r elastic-apm-node/start
       ELASTIC_APM_LAMBDA_APM_SERVER: <YOUR-APM-SERVER-URL>
       ELASTIC_APM_SECRET_TOKEN: <YOUR-APM-SECRET-TOKEN>
       ELASTIC_APM_SEND_STRATEGY: background <1>
@@ -234,7 +234,7 @@ resource "aws_lambda_function" "your_lambda_function" {
   ...
   environment {
     variables = {
-      NODE_OPTIONS                  = "-r elastic-apm-node/start"
+      NODE_OPTIONS                  = "--experimental-loader=elastic-apm-node/loader.mjs -r elastic-apm-node/start"
       ELASTIC_APM_LAMBDA_APM_SERVER = "<YOUR-APM-SERVER-URL>"
       ELASTIC_APM_SECRET_TOKEN      = "<YOUR-APM-SECRET-TOKEN>"
       ELASTIC_APM_SEND_STRATEGY     = "background" <1>
@@ -252,7 +252,7 @@ resource "aws_lambda_function" "your_lambda_function" {
 Environment variables configured for an AWS Lambda function are passed to the container running the lambda function. You can use one of the other options (through AWS Web Console, AWS CLI, etc.) to configure the following environment variables:
 
 ```bash
-NODE_OPTIONS                  = -r elastic-apm-node/start <1>
+NODE_OPTIONS                  = --experimental-loader=elastic-apm-node/loader.mjs -r elastic-apm-node/start <1>
 ELASTIC_APM_LAMBDA_APM_SERVER = <YOUR-APM-SERVER-URL>     <2>
 ELASTIC_APM_SECRET_TOKEN      = <YOUR-APM-SECRET-TOKEN>   <3>
 ELASTIC_APM_SEND_STRATEGY     = background                <4>
@@ -270,6 +270,11 @@ ELASTIC_APM_SEND_STRATEGY     = background                <4>
 
 
 You can optionally [fine-tune the Node.js agent](/reference/configuration.md) or the [configuration of the {{apm-lambda-ext}}](apm-aws-lambda://reference/aws-lambda-config-options.md).
+
+The `--experimental-loader=elastic-apm-node/loader.mjs` part of `NODE_OPTIONS` is needed for Lambda handler modules that are an ECMAScript Module (ESM).
+This is the case if your handler file ends with `.mjs` or ends with `.js` and package.json includes `"type": "module"`.
+If your handler uses CommonJS, then you do not need the option to load "loader.mjs".
+See [ECMAScript module support](/reference/esm.md) for more details.
 
 That’s it. After following the steps above, you’re ready to go! Your Lambda function invocations should be traced from now on.
 
