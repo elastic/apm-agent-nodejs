@@ -273,7 +273,7 @@ You can optionally [fine-tune the Node.js agent](/reference/configuration.md) or
 
 The `--experimental-loader=elastic-apm-node/loader.mjs` part of `NODE_OPTIONS` is needed for Lambda handler modules that are an ECMAScript Module (ESM).
 This is the case if your handler file ends with `.mjs` or ends with `.js` and package.json includes `"type": "module"`.
-If your handler uses CommonJS, then you do not need the option to load "loader.mjs".
+If your handler uses CommonJS, then you do not need the option to load "loader.mjs."
 See [ECMAScript module support](/reference/esm.md) for more details.
 
 That’s it. After following the steps above, you’re ready to go! Your Lambda function invocations should be traced from now on.

@@ -35,7 +35,7 @@ To check for security updates, go to [Security announcements for the Elastic sta
 
 * Add support for `nodejs24.x` and `nodejs26.x` AWS Lambda runtimes.
   * **Note:** It is the common case with modern Lambda development that Lambda handler modules
-    (e.g. "index.mjs") are ECMAScript Modules (ESM). To support wrapping ESM Lambda handler modules
+    (for example "index.mjs") are ECMAScript Modules (ESM). To support wrapping ESM Lambda handler modules
     one must add `--experimental-loader=elastic-apm-node/loader.mjs` to the `NODE_OPTIONS`
     environment variable. For example, the environment variables for instrumenting a
     typical AWS Lambda function are now:
