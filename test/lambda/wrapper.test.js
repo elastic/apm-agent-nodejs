@@ -33,9 +33,14 @@ tape.test('getLambdaHandlerInfo', function (suite) {
       LAMBDA_TASK_ROOT: path.resolve(__dirname, 'fixtures'),
     });
 
-    t.equals(
-      handler.filePath,
-      path.resolve(__dirname, 'fixtures', 'lambda.js'),
+    t.deepEqual(
+      handler.filePaths,
+      [
+        path.resolve(__dirname, 'fixtures', 'lambda'),
+        path.resolve(__dirname, 'fixtures', 'lambda.js'),
+        path.resolve(__dirname, 'fixtures', 'lambda.mjs'),
+        path.resolve(__dirname, 'fixtures', 'lambda.cjs'),
+      ],
       'extracted handler file path',
     );
     t.equals(handler.modName, 'lambda', 'extracted handler module');
@@ -51,9 +56,14 @@ tape.test('getLambdaHandlerInfo', function (suite) {
       LAMBDA_TASK_ROOT: path.resolve(__dirname, 'fixtures'),
     });
 
-    t.equals(
-      info.filePath,
-      path.resolve(__dirname, 'fixtures', 'lambda.js'),
+    t.deepEqual(
+      info.filePaths,
+      [
+        path.resolve(__dirname, 'fixtures', 'lambda'),
+        path.resolve(__dirname, 'fixtures', 'lambda.js'),
+        path.resolve(__dirname, 'fixtures', 'lambda.mjs'),
+        path.resolve(__dirname, 'fixtures', 'lambda.cjs'),
+      ],
       'extracted handler file path',
     );
     t.equals(info.modName, 'lambda', 'extracted handler module');
@@ -69,9 +79,14 @@ tape.test('getLambdaHandlerInfo', function (suite) {
       LAMBDA_TASK_ROOT: path.resolve(__dirname, 'fixtures'),
     });
 
-    t.equals(
-      handler.filePath,
-      path.resolve(__dirname, 'fixtures', 'handlermodule.cjs'),
+    t.deepEqual(
+      handler.filePaths,
+      [
+        path.resolve(__dirname, 'fixtures', 'handlermodule'),
+        path.resolve(__dirname, 'fixtures', 'handlermodule.js'),
+        path.resolve(__dirname, 'fixtures', 'handlermodule.mjs'),
+        path.resolve(__dirname, 'fixtures', 'handlermodule.cjs'),
+      ],
       'extracted handler file path',
     );
     t.equals(handler.modName, 'handlermodule', 'extracted handler module');
@@ -86,9 +101,15 @@ tape.test('getLambdaHandlerInfo', function (suite) {
       _HANDLER: 'lambda.bar',
       LAMBDA_TASK_ROOT: path.resolve(__dirname, 'fixtures'),
     });
-    t.equals(
-      handler.filePath,
-      path.resolve(__dirname, 'fixtures', 'lambda.js'),
+
+    t.deepEqual(
+      handler.filePaths,
+      [
+        path.resolve(__dirname, 'fixtures', 'lambda'),
+        path.resolve(__dirname, 'fixtures', 'lambda.js'),
+        path.resolve(__dirname, 'fixtures', 'lambda.mjs'),
+        path.resolve(__dirname, 'fixtures', 'lambda.cjs'),
+      ],
       'extracted handler file path',
     );
     t.equals(handler.modName, 'lambda', 'extracted handler module');
@@ -132,9 +153,14 @@ tape.test('getLambdaHandlerInfo', function (suite) {
       _HANDLER: 'foo.baz.bar',
     });
 
-    t.equals(
-      handler.filePath,
-      path.resolve(__dirname, 'fixtures', 'foo.js'),
+    t.deepEqual(
+      handler.filePaths,
+      [
+        path.resolve(__dirname, 'fixtures', 'foo'),
+        path.resolve(__dirname, 'fixtures', 'foo.js'),
+        path.resolve(__dirname, 'fixtures', 'foo.mjs'),
+        path.resolve(__dirname, 'fixtures', 'foo.cjs'),
+      ],
       'extracted handler file path',
     );
     t.equals(handler.modName, 'foo', 'extracted handler module name');
