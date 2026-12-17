@@ -26,12 +26,10 @@ To check for security updates, go to [Security announcements for the Elastic sta
 %
 % ### Fixes [next-fixes]
 
-## Next [next]
-**Release date:** Month day, year
+## 4.20.0 [4-20-0]
+**Release date:** December 16, 2026
 
-### Features and enhancements [next-features-enhancements]
-
-### Features and enhancements [next-features-enhancements]
+### Features and enhancements [4-20-0-features-enhancements]
 
 * Add support for `nodejs24.x` and `nodejs26.x` AWS Lambda runtimes.
   * **Note:** It is the common case with modern Lambda development that Lambda handler modules
@@ -50,7 +48,7 @@ To check for security updates, go to [Security announcements for the Elastic sta
     See [Monitoring AWS Lambda Node.js Functions](/reference/lambda.md] and
     [ECMAScript module support](/reference/esm.md) for more details.
 
-### Fixes [next-fixes]
+### Fixes [4-20-0-fixes]
 
 * Stop reporting the span `sync` field on Node.js v24 and later, where it cannot be determined reliably without additional overhead. [#5148](https://github.com/elastic/apm-agent-nodejs/issues/5148)
 
