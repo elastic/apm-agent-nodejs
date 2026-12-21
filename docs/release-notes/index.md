@@ -53,6 +53,7 @@ To check for security updates, go to [Security announcements for the Elastic sta
 * Stop reporting the span `sync` field on Node.js v24 and later, where it cannot be determined reliably without additional overhead. [#5148](https://github.com/elastic/apm-agent-nodejs/issues/5148)
 
 ## 4.19.0 [4-19-0]
+**Release date:** December 1, 2026
 
 ### Features and enhancements [4-19-0-features-enhancements]
 
