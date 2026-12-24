@@ -26,6 +26,15 @@ To check for security updates, go to [Security announcements for the Elastic sta
 %
 % ### Fixes [next-fixes]
 
+## Next [next]
+**Release date:** Month day, year
+
+### Features and enhancements [next-features-enhancements]
+
+### Fixes [next-fixes]
+
+* Fix the `transaction.result` and `transaction.outcome` fields not being set for incoming HTTPS requests when only the `https` module is used. [#2146](https://github.com/elastic/apm-agent-nodejs/issues/2146)
+
 ## 4.20.0 [4-20-0]
 **Release date:** December 16, 2026
 
