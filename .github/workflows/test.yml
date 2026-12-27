@@ -196,7 +196,7 @@ jobs:
       - test-windows
     steps:
       - id: check
-        uses: elastic/oblt-actions/check-dependent-jobs@v1.44.0
+        uses: elastic/oblt-actions/check-dependent-jobs@v1.44.1
         with:
           jobs: ${{ toJSON(needs) }}
       - run: ${{ steps.check.outputs.is-success }}
