@@ -136,25 +136,34 @@ sAddEvent.end();
 
 // Span#setStatus
 tracer.startSpan('sSetStatusDoNotSet').end();
-tracer.startSpan('sSetStatusUNSET').setStatus(otel.SpanStatusCode.UNSET).end();
-tracer.startSpan('sSetStatusOK').setStatus(otel.SpanStatusCode.OK).end();
-tracer.startSpan('sSetStatusERROR').setStatus(otel.SpanStatusCode.ERROR).end();
+tracer
+  .startSpan('sSetStatusUNSET')
+  .setStatus({ code: otel.SpanStatusCode.UNSET })
+  .end();
+tracer
+  .startSpan('sSetStatusOK')
+  .setStatus({ code: otel.SpanStatusCode.OK })
+  .end();
+tracer
+  .startSpan('sSetStatusERROR')
+  .setStatus({ code: otel.SpanStatusCode.ERROR })
+  .end();
 const sSetStatusMulti = tracer.startSpan('sSetStatusMulti');
 assert.strictEqual(
-  sSetStatusMulti.setStatus(otel.SpanStatusCode.ERROR),
+  sSetStatusMulti.setStatus({ code: otel.SpanStatusCode.ERROR }),
   sSetStatusMulti,
   'setStatus retval is the span',
 );
 assert.strictEqual(
-  sSetStatusMulti.setStatus(otel.SpanStatusCode.OK),
+  sSetStatusMulti.setStatus({ code: otel.SpanStatusCode.OK }),
   sSetStatusMulti,
   'setStatus retval is the span',
 );
 sSetStatusMulti.end();
-sSetStatusMulti.setStatus(otel.SpanStatusCode.UNSET); // setStatus after end should not take
+sSetStatusMulti.setStatus({ code: otel.SpanStatusCode.UNSET }); // setStatus after end should not take
 tracer
   .startSpan('sSetStatusChildERROR', {}, ctxParent)
-  .setStatus(otel.SpanStatusCode.ERROR)
+  .setStatus({ code: otel.SpanStatusCode.ERROR })
   .end();
 
 // Span#updateName
