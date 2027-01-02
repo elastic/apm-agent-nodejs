@@ -184,7 +184,7 @@ tape.test('otel_bridge.feature scenarios', function (suite) {
         { status: otel.SpanStatusCode.ERROR, outcome: OUTCOME_FAILURE },
       ];
       examples.forEach((ex, idx) => {
-        tracer.startSpan(`s${idx}`).setStatus(ex.status).end();
+        tracer.startSpan(`s${idx}`).setStatus({ code: ex.status }).end();
       });
 
       agent.flush(function () {
@@ -224,7 +224,7 @@ tape.test('otel_bridge.feature scenarios', function (suite) {
       ];
       tracer.startActiveSpan('aTrans', (aTrans) => {
         examples.forEach((ex, idx) => {
-          tracer.startSpan(`s${idx}`).setStatus(ex.status).end();
+          tracer.startSpan(`s${idx}`).setStatus({ code: ex.status }).end();
         });
         aTrans.end();
       });

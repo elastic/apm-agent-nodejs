@@ -26,6 +26,12 @@ To check for security updates, go to [Security announcements for the Elastic sta
 %
 % ### Fixes [next-fixes]
 
+## Next [next]
+
+### Fixes [next-fixes]
+
+* Fix the [*OpenTelemetry bridge*](/reference/opentelemetry-bridge.md) so that `span.setStatus({ code })` sets the outcome of spans and transactions, and `transaction.result`. [#4389](https://github.com/elastic/apm-agent-nodejs/issues/4389)
+
 ## 4.20.0 [4-20-0]
 **Release date:** December 16, 2026
 
